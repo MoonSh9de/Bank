@@ -9,9 +9,11 @@
 document.querySelector('.input__name').value = '';
 document.querySelector('.input__pin').value = '';
 
+
 const btnLogin = document.querySelector('.btn--login');
 const modalWindow = document.querySelector('.modal-window');
 const overlay = document.querySelector('.overlay');
+const background = document.querySelector('.background')
 
 let currentAccount;
 
@@ -29,12 +31,12 @@ btnLogin.addEventListener('click', function(e) {
         displayTransactions(currentAccount.transactions);
         displayBalance(currentAccount);
         displayTotal(currentAccount);
-        console.log('верно');
     }
     else {
 
-        console.log('неверно');
+        //!!
     }
+
 
     // if(inputName === '' || accounts.find((account) => account.nickaname !== inputName))
     // {

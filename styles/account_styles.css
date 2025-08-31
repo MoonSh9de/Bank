@@ -12,6 +12,11 @@ html {
     font-family: 'Roboto', sans-serif;
 }
 
+body {
+  background-color: #e7e5e5;
+}
+
+
 input {
     display: block;
 
@@ -32,7 +37,7 @@ input {
     margin-top: -200px;
 
     padding: 2rem 1.4rem;
-    background-image: linear-gradient(to right, #def4ff 50%, #29adec 100%);
+    background-color: #def4ff;
     border-radius: 30px;
 
     font-family: 'Young Serif', serif;
@@ -90,24 +95,16 @@ input {
 .overlay {
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(3px);
+    background-color: #29adec;
+    opacity: 1;
 
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 5;
+    z-index: 3;
 }
 
-.background {
-    width: 100%;
-    height: 100%;
 
-    background-image: linear-gradient(to right, #def4ff 50%, #29adec 100%);
-
-    position: absolute;
-
-}
 .app {
     position: relative;
     max-width: 100rem;
@@ -117,9 +114,8 @@ input {
     grid-template-columns: 4fr 3fr;
     grid-template-rows: auto repeat(3, 15rem) auto;
     gap: 2rem;
-
-    border: 3px solid #def4ff;
-    border-radius: 10%;
+    background-color: #048680;
+    border-radius: 5%;
     /* Create fade anumation */
     transition: all 1s;
   }
@@ -262,8 +258,12 @@ input {
 
     margin: 0 auto;
 
+    border-radius: 0 0 60px 60px;
+
     width: 960px;
     height: 220px;
+
+    background-color: #048680;
 
   }
 

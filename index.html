@@ -1,115 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="shortcut icon" type="image/png" href="img/logo.png" />
 
-        <link rel="stylesheet" href="style.css">
-        <title>Just a Bank</title>
-    </head>
-    <body>
-        <div class="background">
-            <div class="overlay"></div>
-            <div class="modal-window ">
-                <img class="logo logo--modal" src="images/logo.png"></img>
-                <div class="login">
-                    <input type="text" class="input__name" placeholder="Ivan Ivanov" maxlength="30" required>
-                    <input type="password" class="input__pin" placeholder="****" maxlength="4" required><br>
-                    <button class="btn btn--login">Login to account</button>
-                </div>
-            </div>
-            <div class="welcome">
-                <img class="logo logo--open" src="images/logo.png"></img>
-                <h1 class="welcome__title">Мы рады, что вы с нами </h1>
-            </div>
+    <link href="https://fonts.googleapis.com/css?family=Noto+Sans:300,400,500,600&display=swap"rel="stylesheet"/>
 
-            <main class="app">
-            <!-- Balance -->
-            <div class="balance">
-            <div>
-                <p class="balance__label">Текущий баланс</p>
-                <p class="balance__date">С <span class="date">03/12/2021</span></p>
-            </div>
-            <p class="balance__value">0000$</p>
-            </div>
+	<link href="./styles/swiper-bundle.min.css" rel="stylesheet">
 
-            <!-- Transactions -->
-            <div class="transactions">
-            <div class="transactions__row">
-                <div class="transactions__type transactions__type--deposit">
-                2 депозит
-                </div>
-                <div class="transactions__date">2 дня назад</div>
-                <div class="transactions__value">5 000$</div>
-            </div>
-            <div class="transactions__row">
-                <div class="transactions__type transactions__type--withdrawal">
-                1 вывод средств
-                </div>
-                <div class="transactions__date">21/01/2022</div>
-                <div class="transactions__value">-256S</div>
-            </div>
-            </div>
 
-            <!-- Total -->
-            <div class="total">
-            <p class="total__label">Получение</p>
-            <p class="total__value total__value--in">0000$</p>
-            <p class="total__label">Вывод</p>
-            <p class="total__value total__value--out">0000$</p>
-            <p class="total__label">Процент</p>
-            <p class="total__value total__value--interest">0000$</p>
-            <button class="btn--sort">&downarrow; СОРТИРОВАТЬ</button>
-            </div>
+    <link rel="stylesheet" href="./styles/main_styles.css" />
+    <title>Just a Bank</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <a class="nav__link" href="#section--1">
+          <img src="img/logo.png" alt="Лого Просто Банк" class="nav__logo"id="logo"/>
+        </a>
+        <ul class="nav__links">
+          <li class="nav__item">
+            <a class="nav__link" href="#section--1">Услуги</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="#section--2">Операции</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="#section--3">Отзывы</a>
+          </li>
+          <li class="nav__item">
+            <a class="btn btn__link btn__link--account btn--show-modal-window" href="#">Открыть счёт</a>
+          </li>
+          <li class="nav__item">
+            <a href="./pages/account.html" class="btn btn__link btn__link--login" href="#">Войти</a>
+          </li>
 
-            <!-- Operation - Transfers -->
-            <div class="operation operation--transfer">
-            <h2>Перевести деньги</h2>
-            <form class="form form--transfer">
-                <input type="text" class="form__input form__input--to" />
-                <input type="number" class="form__input form__input--amount" />
-                <button class="form__btn form__btn--transfer">&rarr;</button>
-                <label class="form__label">Получатель</label>
-                <label class="form__label">Сумма</label>
-            </form>
-            </div>
+        </ul>
+      </nav>
 
-            <!-- Operation - Loan -->
-            <div class="operation operation--loan">
-            <h2>Запросить займ</h2>
-            <form class="form form--loan">
-                <input type="number" class="form__input form__input--loan-amount" />
-                <button class="form__btn form__btn--loan">&rarr;</button>
-                <label class="form__label form__label--loan">Сумма</label>
-            </form>
-            </div>
+      <div class="header__title">
+        <h1>
+          Когда
+          <!-- Эффект выделения фона -->
+          <span class="highlight">банк</span>
+          максимально<br />
+          <span class="highlight">понятен</span>
+        </h1>
+        <h4>Простой банковский опыт для упрощения жизни.</h4>
+        <button class="btn__text btn--scroll-to">
+          Узнать больше <span class="btn__arrow">&darr;</span>
+        </button>
+        <img
+          src="img/bank.png"
+          class="header__img"
+          alt="Изображения Просто Банк"
+        />
+      </div>
+    </header>
 
-            <!-- Operation - Close -->
-            <div class="operation operation--close">
-            <h2>Закрыть счёт</h2>
-            <form class="form form--close">
-                <input type="text" class="form__input form__input--user" />
-                <input
-                type="password"
-                maxlength="6"
-                class="form__input form__input--pin"
-                />
-                <button class="form__btn form__btn--close">&rarr;</button>
-                <label class="form__label">Подтвердить имя</label>
-                <label class="form__label">Подтвердить PIN</label>
-            </form>
-            </div>
-
-            <!-- Logout timer -->
-            <p class="logout-timer">
-            Выход из приложения через <span class="timer">05:00</span>
-            </p>
-        </main>
+    <section class="section" id="section--1">
+      <div class="section__title">
+        <h2 class="section__description">Услуги</h2>
+        <h3 class="section__header">Все необходимое в современном банке</h3>
       </div>
 
-    <script src="script.js"></script>
-    </body>
+      <div class="services">
+        <img src="img/stock-exchange.jpg" data-src="img/stock-exchange.jpg" alt="Числа на экране" class="services__img lazy-img"/>
+        <div class="services__feature">
+          <div class="services__icon">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-monitor"></use>
+            </svg>
+          </div>
+          <h5 class="services__header">100% цифровой банк</h5>
+          <p>
+            Добро пожаловать в будущее финансовых услуг! <br> Забудьте о необходимости посещать физическое отделение или заполнять бумажные формы - теперь все финансовые операции доступны вам в любое время и в любом месте через наше удобное мобильное приложение или веб-платформу.
+          </p>
+        </div>
+
+        <div class="services__feature">
+          <div class="services__icon">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-trending-up"></use>
+            </svg>
+          </div>
+          <h5 class="services__header">Наблюдай за ростом cвоих денег</h5>
+          <p>
+            Мы предоставляем вам инструменты, которые позволяют следить за ростом вашего капитала в режиме реального времени! <br>
+            Наше приложение позволяет вам легко отслеживать движение ваших средств. Мы также предоставляем персонализированные рекомендации и советы по управлению финансами, чтобы помочь вам принимать более осознанные решения.
+          </p>
+        </div>
+        <img src="img/business.jpg" data-src="img/business.jpg" alt="Возрастающий тренд на графике" class="services__img lazy-img"/>
+
+        <img src="img/payment.jpg" data-src="img/payment.jpg" alt="Кредитная карта" class="services__img lazy-img"
+        />
+        <div class="services__feature">
+          <div class="services__icon">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-credit-card"></use>
+            </svg>
+          </div>
+          <h5 class="services__header">Бесплатная дебетовая карта включена</h5>
+          <p>
+            Получите доступ к бесплатной дебетовой карте вместе с нашими финансовыми услугами! <br> У нас нет скрытых платежей или ежемесячных комиссий - карта предоставляется абсолютно бесплатно.
+            Наша дебетовая карта позволяет вам совершать покупки онлайн и в магазинах по всему миру, а также снять наличные в банкоматах. Мы ценим ваше удобство и комфорт, поэтому наша карта обеспечена самыми современными технологиями безопасности.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section--2">
+      <div class="section__title">
+        <h2 class="section__description">Операции</h2>
+        <h3 class="section__header">Все максимально просто и удобно!</h3>
+      </div>
+
+      <div class="operations">
+        <div class="operations__tab-container">
+          <button class="btn btn__operations btn__operations--1 btn--show-modal-window" data-tab="1">Мгновенные переводы</button>
+          <button class="btn btn__operations btn__operations--2 btn--show-modal-window" data-tab="2">Мгновенные займы</button>
+          <button class="btn btn__operations btn__operations--3 btn--show-modal-window" data-tab="3">Мгновенное закрытие</button>
+
+        </div>
+        <div class="operations__content operations__content--1 ">
+          <div class="operations__icon operations__icon--1">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-upload"></use>
+            </svg>
+          </div>
+          <h5 class="operations__header">
+            Мгновенно переводите деньги кому угодно!
+          </h5>
+          <p>
+            Просто выберите получателя, введите сумму и отправьте деньги, и они будут получены мгновенно. Независимо от того, нужно ли поддержать близких в трудную минуту, оплатить счета за услуги или просто сделать подарок, наш сервис обеспечивает безопасное и удобное решение для всех ваших финансовых потребностей. Будьте в контроле своих финансов с мгновенными переводами денег!
+          </p>
+        </div>
+
+        <div class="operations__content operations__content--2">
+          <div class="operations__icon operations__icon--2">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-home"></use>
+            </svg>
+          </div>
+          <h5 class="operations__header">
+            Купите дом или воплотите свои мечты в реальность с помощью
+            мгновенных кредитов!
+          </h5>
+          <p>
+            Готовы воплотить свои мечты в реальность, но не хватает средств? Теперь это возможно благодаря нашим мгновенным кредитам! Мы предлагаем быстрое и удобное решение, которое позволяет вам получить доступ к необходимым средствам быстро и без лишних хлопот. Благодаря простому онлайн-процессу и минимальным требованиям, вы можете получить одобрение и перевод средств в кратчайшие сроки.
+          </p>
+        </div>
+        <div class="operations__content operations__content--3">
+          <div class="operations__icon operations__icon--3">
+            <svg>
+              <use xlink:href="img/icons.svg#icon-user-x"></use>
+            </svg>
+          </div>
+          <h5 class="operations__header">
+            Ваша учетная запись больше не нужна? Без проблем! Мгновенно закройте
+            её.
+          </h5>
+          <p>
+            Ваше удобство - наш приоритет! Если вы решили, что ваша учетная запись больше не нужна, мы сделаем процесс закрытия максимально простым и беззаботным. Просто выполните несколько простых шагов, и ваша учетная запись будет закрыта. Мы ценим ваше время и ваше решение, поэтому делаем все возможное, чтобы процесс был быстрым и эффективным.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section--3">
+      <div class="section__title section__title--reviews">
+        <h2 class="section__description">Всё ещё не уверены?</h2>
+        <h3 class="section__header">
+          Миллионы пользователей уже упрощают себе жизнь!
+        </h3>
+      </div>
+		<!-- Slider main container -->
+		<div class="swiper">
+			<!-- Additional required wrapper -->
+			<div class="swiper-wrapper">
+			<!-- Slides -->
+				<div class="swiper-slide">
+					<div class="review">
+						<h5 class="review__header">Лучшее финансовое решение!</h5>
+						<blockquote class="review__text">
+							Я уже долгое время искала надежный банк, который предложит мне лучшие условия для хранения и управления моими финансами. Just a Bank не только предоставляет широкий спектр услуг, но и обеспечивает высокий уровень безопасности и профессионализма. Их онлайн-банкинг и мобильное приложение очень удобны в использовании, позволяя мне легко отслеживать мои транзакции и управлять счетами в любое время и в любом месте!
+						</blockquote>
+						<address class="review__author">
+						<img class="review__photo" src="img/user-1.png" alt= "Фото пользователя" />
+						<h6 class="review__name">Александра Мищенко</h6>
+						<p class="review__location">Тамбов, Россия</p>
+						</address>
+					</div>
+				</div>
+				<div class="swiper-slide"><div class="review">
+					<h5 class="review__header">
+					  Круглосуточный контроль финансов!
+					</h5>
+					<blockquote class="review__text">
+						Найти банк, который поможет вам всегда контролировать свои финансы, не так просто, но я нашел идеальное решение! Just a Bank предоставляет все необходимые инструменты и ресурсы для того, чтобы я мог эффективно управлять своими финансами. Но что действительно выделяет этот банк из остальных, так это их превосходное обслуживание клиентов. Я настоятельно рекомендую этот банк всем, кто ищет последний шаг к финансовой независимости и уверенности!
+					</blockquote>
+					<address class="review__author">
+					  <img
+						src="img/user-2.png"
+						alt="Фото пользователя"
+						class="review__photo"
+					  />
+					  <h6 class="review__name">Рэй Уиллис</h6>
+					  <p class="review__location">Нью Йорк, USA</p>
+					</address>
+				  </div></div>
+				<div class="swiper-slide">
+					<div class="review">
+						<h5 class="review__header">
+						  Наконец-то свободен от высоких процентов на ипотеку!
+						</h5>
+						<blockquote class="review__text">
+						  Невероятно облегчен тем, что наконец-то избавился от высоких процентов на ипотеку, и все благодаря этому банку! Их программа рефинансирования ипотеки превзошла все мои ожидания. Теперь я чувствую себя гораздо более финансово независимым и уверенным в своем будущем. Я благодарен этому банку за их профессионализм, отличное обслуживание и возможность добиться финансовой свободы от высоких процентов на ипотеку!
+						</blockquote>
+						<address class="review__author">
+						  <img
+							src="img/user-3.png"
+							alt="Фото пользователя"
+							class="review__photo"
+						  />
+						  <h6 class="review__name">Глеб Михайлов</h6>
+						  <p class="review__location">Москва, Россия</p>
+						</address>
+					  </div>
+				</div>
+			</div>
+			<!-- If we need pagination -->
+			<div class="swiper-pagination"></div>
+
+			<!-- If we need navigation buttons -->
+			<div class="swiper-button swiper-button-prev"></div>
+			<div class="swiper-button swiper-button-next"></div>>
+		</div>
+
+    </section>
+
+    <section class="section section--sign-up">
+      <div class="section__title">
+        <h3 class="section__header">
+          Сейчас лучшее время стать клиентом нашего банка!
+        </h3>
+      </div>
+      <button class="btn btn__link btn__link--footer btn--show-modal-window">Откройте счёт сегодня!</button>
+    </section>
+
+    <footer class="footer">
+      <ul class="footer__nav">
+        <li class="footer__item">
+          <a class="footer__link" href="#">О Нас</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Расценки</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Правила Использования</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Политика Конфиденциальности</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Карьера</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Блог</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="#">Свяжитесь С Нами</a>
+        </li>
+      </ul>
+      <img src="img/logo.png" alt="Логотип банка" class="footer__logo" />
+
+    </footer>
+
+    <div class="modal-window hidden">
+      <button class="btn--close-modal-window">&times;</button>
+      <h2 class="modal__header">
+        Откройте банковский счёт <br />
+        за <span class="highlight">5 минут</span>
+      </h2>
+      <form class="modal__form">
+        <label>Имя</label>
+        <input type="text" />
+        <label>Фамилия</label>
+        <input type="text" />
+        <label>PIN</label>
+        <input type="password" />
+        <button class="btn btn__modal--account">Далее <span class="btn__arrow btn__arrow--modal">&rarr;</span></button>
+      </form>
+    </div>
+    <div class="overlay hidden"></div>
+
+	<script src="./scripts/swiper-bundle.min.js"></script>
+    <script src="./scripts/index.js"></script>
+
+	<script src="./scripts/account_scripts.js"></script>
+  </body>
 </html>
